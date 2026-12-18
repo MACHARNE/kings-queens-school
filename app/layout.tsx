@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
-import { cookies } from 'next/headers'
 import StickyApplyButton from '@/components/StickyApplyButton'
 import WhatsAppFloatingButton from '@/components/WhatsAppFloatingButton'
-import { ACCESS_COOKIE_NAME, isValidAccessCookie } from '@/lib/site-access'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -16,24 +14,17 @@ export const metadata: Metadata = {
   },
 }
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  const cookieStore = await cookies()
-  const hasSiteAccess = isValidAccessCookie(cookieStore.get(ACCESS_COOKIE_NAME)?.value)
-
   return (
     <html lang="en">
       <body className="antialiased">
         {children}
-        {hasSiteAccess ? (
-          <>
-            <StickyApplyButton />
-            <WhatsAppFloatingButton />
-          </>
-        ) : null}
+        <StickyApplyButton />
+        <WhatsAppFloatingButton />
       </body>
     </html>
   )
